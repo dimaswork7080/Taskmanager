@@ -2,12 +2,14 @@ import { useState } from "react";
 
 function TaskForm({ addTask }) {
     const [title, setTitle] = useState("");
+    const [priority, setPriority] = useState("Средний");
 
     function handleSubmit(e) {
         e.preventDefault();
         if (title.trim() === '') return;
-        addTask(title);
+        addTask(title, priority);
         setTitle("");
+        setPriority("Средний");
     }
     return (
         <form onSubmit={handleSubmit}>
@@ -15,6 +17,11 @@ function TaskForm({ addTask }) {
                 placeholder="Введите новую задачу"
                 value={title}
                 onChange={e => setTitle(e.target.value)} />
+            <select value={priority} onChange={e=>setPriority(e.target.value)}>
+                <option value="Низкий">Низкий</option>
+                <option value="Средний">Средний</option>
+                <option value="Высокий">Высокий</option>
+            </select>
             <button type="submit">Добавить</button>
         </form>
     )

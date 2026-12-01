@@ -72,13 +72,36 @@ button:hover{
   padding: 15px;
   border-radius: 8px;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: center;
+  align-items: left;
+  max-width: 60%;
+  gap: 10px;
+}
+
+.task-item-left{
+  display: flex;
   align-items: center;
   gap: 10px;
 }
 
+.task-item-right{
+  display: flex;
+  margin-left: auto;
+}
+
 .task-item button{
   margin-left: 5px;
+}
+
+.priority{
+  border: 1px solid black;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.search{
+  margin-top: 10px;
 }
 
 .completed{

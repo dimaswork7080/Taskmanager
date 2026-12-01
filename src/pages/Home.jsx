@@ -2,18 +2,32 @@ import { useState } from 'react'
 import TaskForm from "../components/TaskForm"
 import TaskList from "../components/TaskList"
 
-function Home({ tasks, addTask, deleteTask, toggleTask }) {
+function Home({ tasks, addTask, deleteTask, toggleTask, updateTask }) {
     const [filter, setFilter] = useState('all');
+    const [search, setSearch] = useState('');
+
     const filteredTasks = tasks.filter(task => {
-        if (filter === "active") return !task.completed;
-        if (filter === "completed") return task.completed;
-        return true;
+        const matchesFilter = filter === "all" ||
+        (filter === "active"&& !task.completed) ||
+        (filter === "completed" && task.completed);
+        const matchesSearch = task.title
+        .toLowerCase().includes(search.toLowerCase());
+        return matchesFilter && matchesSearch;
+        // if (filter === "active") return !task.completed;
+        // if (filter === "completed") return task.completed;
+        // return true;
     })
 
     return (
         <main className="container">
             <h1>Мои задачи</h1>
             <TaskForm addTask={addTask} />
+            <input
+            className='search'
+            type="text"
+            placeholder='Поиск задач'
+            value={search}
+            onChange={e => setSearch(e.target.value)}/>
             <div className="filters">
                 <button onClick={() => setFilter('all')}>Все</button>
                 <button onClick={() => setFilter('active')}>Активные</button>
@@ -23,6 +37,7 @@ function Home({ tasks, addTask, deleteTask, toggleTask }) {
                 tasks={filteredTasks}
                 deleteTask={deleteTask}
                 toggleTask={toggleTask}
+                updateTask={updateTask}
             />
         </main>
     )
