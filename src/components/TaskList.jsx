@@ -1,6 +1,8 @@
 import TaskItem from "./TaskItem";
 
-function TaskList({ tasks, deleteTask, toggleTask, updateTask }) {
+function TaskList({ tasks
+    // , deleteTask, toggleTask, updateTask
+}) {
     if (tasks.length === 0) {
         return <p>Задач пока нет</p>
     }
@@ -11,9 +13,9 @@ function TaskList({ tasks, deleteTask, toggleTask, updateTask }) {
                 <TaskItem
                     key={task.id}
                     task={task}
-                    deleteTask={deleteTask}
-                    toggleTask={toggleTask}
-                    updateTask={updateTask}
+                    // deleteTask={deleteTask}
+                    // toggleTask={toggleTask}
+                    // updateTask={updateTask}
                 />
             ))}
         </div>

@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { useTasks } from "../context/TaskContext";
 
-function TaskItem({ task, deleteTask, toggleTask, updateTask }) {
+function TaskItem({task
+    // , deleteTask, toggleTask, updateTask
+}) {
+    const {deleteTask, toggleTask, updateTask} = useTasks();
     const [newTitle, setNewTitle] = useState(task.title);
     const [isEditing, setIsEditing] = useState(false);
 

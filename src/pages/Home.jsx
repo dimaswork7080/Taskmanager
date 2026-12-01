@@ -2,7 +2,12 @@ import { useState } from 'react'
 import TaskForm from "../components/TaskForm"
 import TaskList from "../components/TaskList"
 
-function Home({ tasks, addTask, deleteTask, toggleTask, updateTask }) {
+import { useTasks } from '../context/TaskContext';
+
+function Home({
+    // tasks, addTask, deleteTask, toggleTask, updateTask
+}) {
+    const { tasks } = useTasks();
     const [filter, setFilter] = useState('all');
     const [search, setSearch] = useState('');
 
@@ -21,7 +26,9 @@ function Home({ tasks, addTask, deleteTask, toggleTask, updateTask }) {
     return (
         <main className="container">
             <h1>Мои задачи</h1>
-            <TaskForm addTask={addTask} />
+            <TaskForm
+            // addTask={addTask}
+            />
             <input
             className='search'
             type="text"
@@ -35,9 +42,9 @@ function Home({ tasks, addTask, deleteTask, toggleTask, updateTask }) {
             </div>
             <TaskList
                 tasks={filteredTasks}
-                deleteTask={deleteTask}
-                toggleTask={toggleTask}
-                updateTask={updateTask}
+                // deleteTask={deleteTask}
+                // toggleTask={toggleTask}
+                // updateTask={updateTask}
             />
         </main>
     )
