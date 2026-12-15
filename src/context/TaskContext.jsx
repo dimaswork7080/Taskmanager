@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from "react";
 const TaskContext = createContext();
+
 export function TaskProvider({ children }) {
     const [tasks, setTasks] = useState(() => {
         const saved = localStorage.getItem("tasks");
@@ -15,7 +16,9 @@ export function TaskProvider({ children }) {
             id: Date.now(),
             title: title,
             priority: priority,
-            completed: false
+            completed: false,
+            favorite: false,
+            hidden: false
         };
         setTasks([...tasks, newTask]);
     }
@@ -24,16 +27,19 @@ export function TaskProvider({ children }) {
         setTasks(tasks.filter(task => task.id !== id));
     }
 
-    function toggleTask(id) {
+    function toggleField(id, field) {
         setTasks(tasks.map(task =>
-            task.id === id ? { ...task, completed: !task.completed }
-                : task
+            task.id === id ? { ...task, [field]: !task[field] } : task
         ));
     }
 
-    function updateTask(id, newTitle) {
+    const toggleTask = (id) => toggleField(id, "completed");
+    const toggleFavorite = (id) => toggleField(id, "favorite");
+    const toggleHidden = (id) => toggleField(id, "hidden");
+
+    function updateTask(id, newTitle, newPriority) {
         setTasks(tasks.map(task => task.id === id ?
-            { ...task, title: newTitle } : task
+            { ...task, title: newTitle, priority: newPriority ?? task.priority } : task
         ));
     }
 
@@ -43,6 +49,8 @@ export function TaskProvider({ children }) {
             , addTask
             , deleteTask
             , toggleTask
+            , toggleFavorite
+            , toggleHidden
             , updateTask
         }}>
             {children}

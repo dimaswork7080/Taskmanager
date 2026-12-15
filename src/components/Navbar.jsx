@@ -1,15 +1,15 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 function Navbar() {
-    return(
+    return (
         <nav className="navbar">
             <h2>Taskmanager</h2>
-            <div>
-                <Link to="/">Главная</Link>
-                <Link to="/stats">Статистика</Link>
+            <div className="nav-links">
+                <NavLink to="/" end>Главная</NavLink>
+                <NavLink to="/stats">Статистика</NavLink>
             </div>
         </nav>
-    )
+    );
 }
 
 export default Navbar;

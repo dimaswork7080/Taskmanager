@@ -16,11 +16,23 @@ function TaskForm({
         setPriority("Средний");
     }
     return (
-        <form onSubmit={handleSubmit}>
-            <input type="text"
-                placeholder="Введите новую задачу"
-                value={title}
-                onChange={e => setTitle(e.target.value)} />
+        <form className="task-form" onSubmit={handleSubmit}>
+            <div className="input-clear-wrap">
+                <input type="text"
+                    placeholder="Введите новую задачу"
+                    value={title}
+                    onChange={e => setTitle(e.target.value)} />
+                {title && (
+                    <button
+                        type="button"
+                        className="search-clear"
+                        onClick={() => setTitle("")}
+                        aria-label="Очистить поле задачи"
+                    >
+                        ×
+                    </button>
+                )}
+            </div>
             <select value={priority} onChange={e => setPriority(e.target.value)}>
                 <option value="Низкий">Низкий</option>
                 <option value="Средний">Средний</option>

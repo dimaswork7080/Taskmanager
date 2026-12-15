@@ -15,11 +15,11 @@ function Stats(){
                 </div>
                 <div>
                     <h2>{active}</h2>
-                    <p>Всего задач</p>
+                    <p>Активных</p>
                 </div>
                 <div>
                     <h2>{completed}</h2>
-                    <p>Всего задач</p>
+                    <p>Завершённых</p>
                 </div>
             </div>
         </main>
